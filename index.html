@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Outline — Viral Dance Outline Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- MediaPipe Pose -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">O</div>
+      <div>
+        <h1>Outline</h1>
+        <p class="tagline">Upload a short video → generate an outline → match it like Just Dance.</p>
+      </div>
+    </div>
+
+    <div class="creator">
+      <span>Created by</span>
+      <strong>Parth Pankaj Bakhda</strong>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1) Load a reference video</h2>
+      <p class="muted">
+        Paste-link support is limited (YouTube/TikTok/Facebook usually block pixel access in browsers).
+        The working MVP uses: <strong>Upload a video file you own / have rights to</strong>.
+      </p>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="videoUrl">Paste a video link (idea box)</label>
+          <input id="videoUrl" type="url" placeholder="https://..." />
+          <small class="hint">Most platform links can’t be analyzed directly in-browser. Upload is recommended.</small>
+        </div>
+
+        <div class="field">
+          <label for="refFile">Upload reference video</label>
+          <input id="refFile" type="file" accept="video/*" />
+          <small class="hint">MP4 H.264 works best. Keep it short (10–30 seconds).</small>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnAnalyze" class="primary" disabled>Analyze Reference (Create Outline)</button>
+        <button id="btnReset" class="ghost" disabled>Reset</button>
+      </div>
+
+      <div class="statusRow">
+        <div class="pill" id="refStatus">Reference: not loaded</div>
+        <div class="pill" id="anStatus">Analysis: waiting</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2) Match it with your camera</h2>
+      <p class="muted">
+        Allow camera access. You’ll see the reference outline (blue) and your outline (white).
+        If you match closely enough, it says <strong>Correct!</strong>
+      </p>
+
+      <div class="stage">
+        <div class="stageTop">
+          <div class="scoreBox">
+            <div class="scoreLabel">Match</div>
+            <div class="scoreValue" id="matchPct">—</div>
+            <div class="scoreHint" id="matchHint">Upload + analyze a reference first.</div>
+          </div>
+
+          <div class="controls">
+            <button id="btnStartCam" class="primary" disabled>Start Camera</button>
+            <button id="btnStopCam" class="ghost" disabled>Stop Camera</button>
+          </div>
+        </div>
+
+        <div class="canvasWrap">
+          <video id="refVideo" playsinline muted></video>
+          <video id="camVideo" playsinline muted></video>
+
+          <canvas id="outCanvas"></canvas>
+
+          <div class="overlayMsg" id="overlayMsg">Waiting…</div>
+        </div>
+
+        <div class="fineControls">
+          <div class="field inline">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" disabled>
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="field inline">
+            <label for="fps">Sample Rate</label>
+            <select id="fps" disabled>
+              <option value="6">6 fps (more precise)</option>
+              <option value="4" selected>4 fps (balanced)</option>
+              <option value="2">2 fps (fastest)</option>
+            </select>
+          </div>
+
+          <div class="field inline">
+            <label for="mirror">Mirror Camera</label>
+            <select id="mirror" disabled>
+              <option value="on" selected>On</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Privacy:</strong> Everything runs locally in your browser (no server upload in this MVP).
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>Outline</strong> — prototype viral-trend outline trainer</div>
+      <div class="muted">© <span id="yr"></span> Parth Pankaj Bakhda</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

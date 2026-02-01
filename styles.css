@@ -1,0 +1,209 @@
+:root{
+  --bg:#0b0f17;
+  --card:#121a28;
+  --text:#e8eefc;
+  --muted:#a9b6d4;
+  --line:#24314d;
+  --accent:#6ea8ff;
+  --good:#38d996;
+  --warn:#ffcc66;
+  --bad:#ff6b6b;
+  --shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 800px at 15% 10%, #182541 0%, var(--bg) 55%);
+  color:var(--text);
+}
+
+.topbar{
+  position:sticky; top:0;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 22px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  background: rgba(10,14,22,.78);
+  backdrop-filter: blur(10px);
+  z-index:10;
+}
+
+.brand{display:flex; align-items:center; gap:14px;}
+.logo{
+  width:44px; height:44px;
+  border-radius:14px;
+  display:grid; place-items:center;
+  background: linear-gradient(135deg, rgba(110,168,255,.28), rgba(110,168,255,.08));
+  border:1px solid rgba(110,168,255,.25);
+  box-shadow: var(--shadow);
+  font-weight:800;
+}
+
+h1{margin:0; font-size:18px; letter-spacing:.3px}
+.tagline{margin:2px 0 0; color:var(--muted); font-size:12.5px}
+
+.creator{
+  display:flex; gap:8px; align-items:baseline;
+  color:var(--muted); font-size:12.5px;
+}
+.creator strong{color:var(--text); font-weight:700}
+
+.container{
+  max-width:1100px;
+  margin: 22px auto 40px;
+  padding: 0 18px;
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:18px;
+  padding:18px;
+  box-shadow: var(--shadow);
+  margin-bottom:16px;
+}
+
+h2{margin:0 0 10px; font-size:16px}
+.muted{color:var(--muted); margin:0 0 14px; line-height:1.35}
+
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+@media (max-width: 860px){
+  .grid2{grid-template-columns:1fr}
+}
+
+.field label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.field input, .field select{
+  width:100%;
+  padding:12px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);
+  background: rgba(10,14,22,.7);
+  color: var(--text);
+  outline:none;
+}
+.field input:focus, .field select:focus{
+  border-color: rgba(110,168,255,.45);
+  box-shadow: 0 0 0 3px rgba(110,168,255,.18);
+}
+.hint{display:block; margin-top:6px; color:var(--muted); font-size:11.5px}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+button{
+  border:0;
+  padding:11px 14px;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+button.primary{
+  background: linear-gradient(135deg, rgba(110,168,255,.95), rgba(110,168,255,.65));
+  color:#071020;
+}
+button.ghost{
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  border:1px solid rgba(255,255,255,.08);
+}
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.statusRow{
+  display:flex; gap:10px; flex-wrap:wrap;
+  margin-top:12px;
+}
+.pill{
+  font-size:12px;
+  color: var(--muted);
+  padding:8px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.08);
+  background: rgba(10,14,22,.5);
+}
+
+.stage{
+  background: rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:18px;
+  padding:14px;
+}
+.stageTop{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; flex-wrap:wrap; margin-bottom:12px;
+}
+.scoreBox{min-width:220px}
+.scoreLabel{font-size:12px; color:var(--muted)}
+.scoreValue{font-size:26px; font-weight:900; margin-top:2px}
+.scoreHint{font-size:12px; color:var(--muted); margin-top:4px}
+
+.controls{display:flex; gap:10px; flex-wrap:wrap}
+
+.canvasWrap{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+  background: #05070c;
+}
+
+#refVideo, #camVideo{display:none}
+#outCanvas{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+.overlayMsg{
+  position:absolute;
+  left:12px; bottom:12px;
+  padding:10px 12px;
+  border-radius:12px;
+  background: rgba(10,14,22,.72);
+  border:1px solid rgba(255,255,255,.10);
+  color: var(--text);
+  font-weight:800;
+}
+
+.fineControls{
+  margin-top:12px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.field.inline{min-width: 180px;}
+.note{
+  margin-top:12px;
+  padding:12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.08);
+  background: rgba(10,14,22,.42);
+  color: var(--muted);
+  font-size:12.5px;
+}
+
+.footer{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding: 10px 6px;
+  color: var(--muted);
+  font-size:12px;
+}
